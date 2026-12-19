@@ -1,0 +1,50 @@
+{
+  "random_seed": 42,
+  "data": {
+    "source": "https://raw.githubusercontent.com/sismetanin/rureviews/master/women-clothing-accessories.3-class.balanced.csv",
+    "original_size": 90000,
+    "after_dedup": 87321,
+    "n_per_class": 1000,
+    "train_size": 3000,
+    "val_size": 3000,
+    "test_size": 3000
+  },
+  "baseline": {
+    "tfidf_max_features": 10000,
+    "tfidf_ngram_range": [
+      1,
+      2
+    ],
+    "tfidf_sublinear_tf": true,
+    "logreg_max_iter": 200
+  },
+  "bilstm": {
+    "vocab_size": 10000,
+    "embed_dim": 64,
+    "hidden_dim": 64,
+    "max_len": 64,
+    "batch_size": 32,
+    "epochs": 3,
+    "lr": 0.001,
+    "optimizer": "Adam",
+    "loss": "CrossEntropyLoss",
+    "early_stopping": "best val_loss"
+  },
+  "rubert": {
+    "model_name": "cointegrated/rubert-tiny2",
+    "num_labels": 3,
+    "max_length": 64,
+    "epochs": 3,
+    "batch_size": 16,
+    "grad_accum": 1,
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "fp16": true
+  },
+  "metrics": [
+    "precision",
+    "recall",
+    "f1_macro",
+    "roc_auc_macro"
+  ]
+}

@@ -1,0 +1,4 @@
+model,f1_macro,roc_auc_macro
+RuBERT-tiny2,0.7207,0.8788
+Baseline TF-IDF+LogReg,0.7171,0.8674
+BiLSTM,0.3669,0.5896
